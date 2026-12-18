@@ -9,7 +9,7 @@
 - Service Worker、manifest、仮アイコンを含む静的PWA構成は実装済み。
 - 秒針ガイド機能と秒針ガイド簡素化は実装済み。
 - 2026-12-18 の改良要望（秒/滴の小数第2位表示、残量上限5000mL、残量の電卓、終了時刻の時計盤・プリセット・±ボタン・プリセット設定）をブランチ `feature/kairyo-2026-12` に実装済み。計画と結果は `doc/architecture/05_kairyo-2026-12-plan.md`。実機確認とv5→v6更新確認は未了。
-- 現行Service Workerのキャッシュ名は `tenteki-timer-v6`。
+- 現行Service Workerのキャッシュ名は `tenteki-timer-v7`（2026-12-19 終了予定時刻の入力欄の見た目を修正）。
 - セキュリティレビューを実施済み(`doc/analysis/security-review.md`)。CSPメタタグ追加、SW登録の `app.js` 移設、仕様必須の秒時計注記追加、タブ復帰時の秒針再同期を実装済み。
 - Service Workerの旧キャッシュ削除対象は、`tenteki-timer-` で始まるCacheだけに限定済み。
 - GitHub Pages URLで主端末スモーク確認済み。

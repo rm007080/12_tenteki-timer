@@ -28,7 +28,7 @@ MVP v1.0、秒針ガイド追加、秒針ガイド簡素化、秒針時計化は
 - `calc.js` には `getSecondClockState(nowMs)` があり、`getSecondGuideState()` とガイド専用戻り値は削除済み。
 - 秒/滴は小数第2位まで表示する（例：約4.29秒に1滴）。残量の上限は丸め後5000mL。
 - 残量の横に「電卓で計算」、終了予定時刻にプリセット3つ・プリセット設定・±30分/±10分・「時計で選ぶ」（時計盤）・「終了予定: 今日／翌日」表示がある。
-- Service Workerは現在 `tenteki-timer-v6`。インストール時は `cache: 'reload'` で取り直す。
+- Service Workerは現在 `tenteki-timer-v7`（2026-12-19 終了予定時刻の入力欄の見た目を修正）。インストール時は `cache: 'reload'` で取り直す。
 - 旧Cache削除は `tenteki-timer-` で始まるCacheだけを対象にしている。
 - CSPメタタグ導入済み。SW登録は `app.js` に移設済みで、インラインスクリプトは存在しない。詳細は `doc/analysis/security-review.md`。
 
