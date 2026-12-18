@@ -23,7 +23,7 @@
     <form class="input-panel" id="calculation-form" novalidate>
       <div class="field">
         <label for="volume-input">現在バッグの残量</label>
-        <div class="input-with-unit">
+        <div class="input-with-unit volume-row">
           <input
             id="volume-input"
             name="volume"
@@ -35,20 +35,142 @@
             aria-describedby="volume-error"
           >
           <span class="unit">mL</span>
+          <button
+            class="secondary-button"
+            id="calculator-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="calculator-panel"
+          >電卓で計算</button>
         </div>
         <p class="error-message" id="volume-error" aria-live="polite"></p>
+
+        <div class="sub-panel calculator-panel" id="calculator-panel" role="group" aria-labelledby="calculator-title" hidden>
+          <p class="sub-panel-title" id="calculator-title" tabindex="-1">電卓</p>
+          <output class="calc-expression" id="calc-expression" aria-live="polite" aria-label="式"></output>
+          <p class="calc-preview" id="calc-preview"></p>
+          <p class="error-message" id="calc-error" aria-live="polite"></p>
+          <div class="calc-keys" id="calc-keys">
+            <button class="calc-key" type="button" data-calc-key="7">7</button>
+            <button class="calc-key" type="button" data-calc-key="8">8</button>
+            <button class="calc-key" type="button" data-calc-key="9">9</button>
+            <button class="calc-key calc-operator" type="button" data-calc-key="÷" aria-label="割る">÷</button>
+            <button class="calc-key" type="button" data-calc-key="4">4</button>
+            <button class="calc-key" type="button" data-calc-key="5">5</button>
+            <button class="calc-key" type="button" data-calc-key="6">6</button>
+            <button class="calc-key calc-operator" type="button" data-calc-key="×" aria-label="掛ける">×</button>
+            <button class="calc-key" type="button" data-calc-key="1">1</button>
+            <button class="calc-key" type="button" data-calc-key="2">2</button>
+            <button class="calc-key" type="button" data-calc-key="3">3</button>
+            <button class="calc-key calc-operator" type="button" data-calc-key="−" aria-label="引く">−</button>
+            <button class="calc-key" type="button" data-calc-key="0">0</button>
+            <button class="calc-key" type="button" data-calc-key=".">.</button>
+            <button class="calc-key calc-function" type="button" data-calc-key="back" aria-label="1文字消す">⌫</button>
+            <button class="calc-key calc-operator" type="button" data-calc-key="+" aria-label="足す">+</button>
+            <button class="calc-key calc-function calc-wide" type="button" data-calc-key="clear" aria-label="すべて消す">C</button>
+            <button class="calc-key calc-function calc-wide" type="button" data-calc-key="equals" aria-label="計算結果を表示">=</button>
+          </div>
+          <div class="sub-panel-actions">
+            <button class="secondary-button" id="calc-cancel" type="button">キャンセル</button>
+            <button class="primary-button" id="calc-apply" type="button">残量に反映</button>
+          </div>
+        </div>
       </div>
 
       <div class="field">
         <label for="end-time-input">終了予定時刻</label>
-        <input
-          id="end-time-input"
-          name="endTime"
-          type="time"
-          autocomplete="off"
-          aria-describedby="end-time-error"
-        >
+
+        <div class="preset-area">
+          <div class="preset-buttons" id="preset-buttons" role="group" aria-label="終了時刻プリセット">
+            <button class="preset-button" type="button" data-preset-index="0">09:00</button>
+            <button class="preset-button" type="button" data-preset-index="1">21:00</button>
+            <button class="preset-button" type="button" data-preset-index="2" disabled>未設定</button>
+          </div>
+          <div class="preset-settings-line">
+            <button
+              class="link-button"
+              id="preset-settings-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="preset-settings-panel"
+            >プリセットを変更</button>
+            <p class="status-message" id="preset-status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="sub-panel preset-settings-panel" id="preset-settings-panel" role="group" aria-labelledby="preset-settings-title" hidden>
+          <p class="sub-panel-title" id="preset-settings-title" tabindex="-1">プリセットの設定</p>
+          <p class="sub-panel-note">10分単位で保存します。空欄のプリセットは「未設定」になります。</p>
+          <div class="preset-setting-row">
+            <label for="preset-input-0">プリセット1</label>
+            <input id="preset-input-0" class="preset-input" type="time" autocomplete="off">
+            <button class="secondary-button preset-clear" type="button" data-preset-clear="0">空欄にする</button>
+          </div>
+          <div class="preset-setting-row">
+            <label for="preset-input-1">プリセット2</label>
+            <input id="preset-input-1" class="preset-input" type="time" autocomplete="off">
+            <button class="secondary-button preset-clear" type="button" data-preset-clear="1">空欄にする</button>
+          </div>
+          <div class="preset-setting-row">
+            <label for="preset-input-2">プリセット3</label>
+            <input id="preset-input-2" class="preset-input" type="time" autocomplete="off">
+            <button class="secondary-button preset-clear" type="button" data-preset-clear="2">空欄にする</button>
+          </div>
+          <div class="sub-panel-actions sub-panel-actions-three">
+            <button class="secondary-button" id="preset-reset" type="button">初期値に戻す</button>
+            <button class="secondary-button" id="preset-cancel" type="button">キャンセル</button>
+            <button class="primary-button" id="preset-save" type="button">保存</button>
+          </div>
+        </div>
+
+        <div class="time-row">
+          <button class="adjust-button" type="button" data-adjust-minutes="-30" aria-label="30分早くする">−30分</button>
+          <input
+            id="end-time-input"
+            name="endTime"
+            type="time"
+            autocomplete="off"
+            aria-describedby="end-time-hint end-time-error"
+          >
+          <button class="adjust-button" type="button" data-adjust-minutes="30" aria-label="30分遅くする">＋30分</button>
+        </div>
+        <div class="time-row time-row-fine">
+          <button class="adjust-button" type="button" data-adjust-minutes="-10" aria-label="10分早くする">−10分</button>
+          <button
+            class="secondary-button"
+            id="dial-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="dial-panel"
+          >時計で選ぶ</button>
+          <button class="adjust-button" type="button" data-adjust-minutes="10" aria-label="10分遅くする">＋10分</button>
+        </div>
+        <p class="end-time-hint" id="end-time-hint"></p>
         <p class="error-message" id="end-time-error" aria-live="polite"></p>
+
+        <div class="sub-panel dial-panel" id="dial-panel" role="group" aria-labelledby="dial-title" hidden>
+          <p class="sub-panel-title" id="dial-title" tabindex="-1">時計で終了時刻を選ぶ</p>
+          <div class="dial-readout">
+            <button class="dial-tab" id="dial-hour-tab" type="button" aria-pressed="true" aria-label="時を選ぶ">--</button>
+            <span class="dial-colon" aria-hidden="true">:</span>
+            <button class="dial-tab" id="dial-minute-tab" type="button" aria-pressed="false" aria-label="分を選ぶ">--</button>
+          </div>
+          <p class="dial-instruction" id="dial-instruction">時を選んでください（内側は13〜23時と0時）</p>
+          <div class="dial" id="dial">
+            <svg class="dial-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+              <circle class="dial-face" cx="50" cy="50" r="49"></circle>
+              <line class="dial-hand" id="dial-hand" x1="50" y1="50" x2="50" y2="10"></line>
+              <circle class="dial-center" cx="50" cy="50" r="1.6"></circle>
+            </svg>
+            <div class="dial-buttons" id="dial-hour-buttons" role="group" aria-label="時"></div>
+            <div class="dial-buttons" id="dial-minute-buttons" role="group" aria-label="分" hidden></div>
+          </div>
+          <p class="sr-only" id="dial-live" aria-live="polite"></p>
+          <div class="sub-panel-actions">
+            <button class="secondary-button" id="dial-cancel" type="button">キャンセル</button>
+            <button class="primary-button" id="dial-apply" type="button">決定</button>
+          </div>
+        </div>
       </div>
 
       <fieldset class="drop-factor-group">

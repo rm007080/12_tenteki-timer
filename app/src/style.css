@@ -321,6 +321,309 @@ input[aria-invalid="true"] {
   white-space: nowrap;
 }
 
+.secondary-button,
+.primary-button,
+.adjust-button,
+.preset-button,
+.calc-key,
+.dial-tab,
+.dial-button {
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  touch-action: manipulation;
+}
+
+.secondary-button,
+.primary-button,
+.adjust-button,
+.preset-button {
+  min-height: 44px;
+  padding: 8px 10px;
+}
+
+.secondary-button,
+.adjust-button,
+.preset-button {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+
+.primary-button {
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: var(--accent-text);
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.link-button {
+  background: none;
+  border: 0;
+  color: var(--accent-strong);
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 700;
+  min-height: 40px;
+  padding: 4px 0;
+  text-decoration: underline;
+  touch-action: manipulation;
+}
+
+.volume-row {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+
+.sub-panel {
+  background: var(--surface-strong);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+}
+
+.sub-panel-title {
+  font-weight: 800;
+  margin: 0;
+}
+
+.sub-panel-title:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.sub-panel-note,
+.status-message,
+.end-time-hint,
+.calc-preview,
+.dial-instruction {
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.end-time-hint {
+  color: var(--text);
+  font-weight: 700;
+  min-height: 1.3em;
+}
+
+.sub-panel-actions {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.sub-panel-actions-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.calc-expression {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: block;
+  font-size: 1.4rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  min-height: 52px;
+  overflow-wrap: anywhere;
+  padding: 10px 12px;
+  text-align: right;
+}
+
+.calc-keys {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.calc-key {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-size: 1.2rem;
+  min-height: 48px;
+}
+
+.calc-operator {
+  color: var(--accent-strong);
+}
+
+.calc-function {
+  color: var(--muted);
+}
+
+.calc-wide {
+  grid-column: span 2;
+}
+
+.preset-area {
+  display: grid;
+  gap: 4px;
+}
+
+.preset-buttons {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.preset-button {
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.preset-settings-line {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.preset-setting-row {
+  align-items: center;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.preset-setting-row label {
+  font-size: 0.9rem;
+}
+
+.time-row {
+  align-items: center;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(64px, auto) minmax(0, 1fr) minmax(64px, auto);
+}
+
+.time-row-fine {
+  grid-template-columns: minmax(64px, auto) minmax(0, 1fr) minmax(64px, auto);
+}
+
+.adjust-button {
+  font-variant-numeric: tabular-nums;
+}
+
+.dial-readout {
+  align-items: center;
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+}
+
+.dial-tab {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  min-height: 52px;
+  min-width: 72px;
+  padding: 4px 8px;
+}
+
+.dial-tab[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 2px var(--accent);
+  color: var(--accent-strong);
+}
+
+.dial-colon {
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.dial-instruction {
+  text-align: center;
+}
+
+.dial {
+  aspect-ratio: 1 / 1;
+  inline-size: min(100%, 320px);
+  margin: 0 auto;
+  position: relative;
+}
+
+.dial-svg {
+  block-size: 100%;
+  display: block;
+  inline-size: 100%;
+  inset: 0;
+  position: absolute;
+}
+
+.dial-face {
+  fill: var(--surface);
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.dial-hand {
+  stroke: var(--guide-line);
+  stroke-linecap: round;
+  stroke-width: 1.2;
+}
+
+.dial-center {
+  fill: var(--guide-line);
+}
+
+.dial-buttons {
+  inset: 0;
+  position: absolute;
+}
+
+.dial-button {
+  align-items: center;
+  aspect-ratio: 1 / 1;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--text);
+  display: flex;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  justify-content: center;
+  padding: 0;
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.dial-outer {
+  inline-size: 15%;
+}
+
+.dial-inner {
+  color: var(--muted);
+  font-size: 0.88rem;
+  inline-size: 13%;
+}
+
+.dial-noon,
+.dial-midnight {
+  border-width: 2px;
+}
+
+.dial-midnight {
+  border-style: dashed;
+}
+
+.dial-button.is-selected {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
 @media (max-width: 360px) {
   .app {
     padding-inline: 12px;
@@ -341,7 +644,46 @@ input[aria-invalid="true"] {
   }
 
   .main-result {
-    font-size: 1.75rem;
+    font-size: 1.5rem;
+    overflow-wrap: anywhere;
+  }
+
+  .volume-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .volume-row .secondary-button {
+    grid-column: 1 / -1;
+  }
+
+  .sub-panel {
+    padding: 10px 8px;
+  }
+
+  .preset-setting-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .preset-setting-row label {
+    grid-column: 1 / -1;
+  }
+
+  .sub-panel-actions-three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sub-panel-actions-three .primary-button {
+    grid-column: 1 / -1;
+  }
+
+  .time-row,
+  .time-row-fine {
+    gap: 6px;
+    grid-template-columns: minmax(56px, auto) minmax(0, 1fr) minmax(56px, auto);
+  }
+
+  .adjust-button {
+    padding-inline: 4px;
   }
 
   .clock-svg {
