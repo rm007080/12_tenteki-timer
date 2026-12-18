@@ -46,7 +46,7 @@
 - 主な入力: `残量、終了予定時刻、滴下係数`
 - 主な出力: `mL/h、滴/分、秒/滴、GitHub Pages向け静的アプリ`
 - 公開形態: GitHub Pages で公開する静的PWA
-- 保存方針: 個人情報、入力値、計算履歴は保存しない
+- 保存方針: 個人情報、入力値、計算履歴は保存しない（終了時刻プリセット3つの時刻だけ端末に保存する）
 
 ## 現在の状態
 
@@ -56,5 +56,6 @@
 - `manifest.json` と `service-worker.js` によるオフライン利用を確認済み。
 - GitHub Pages URLと iPhone / Android 両方のホーム画面追加、ホーム画面起動、オフライン再起動、オフライン計算を確認済み。
 - 秒針ガイドを常時表示の現在秒時計へ置き換える改善は実装済み。詳細は [doc/architecture/04_byoshin-only-plan.md](doc/architecture/04_byoshin-only-plan.md) と [doc/architecture/01_implementation-plan.md](doc/architecture/01_implementation-plan.md) のフェーズ9を参照する。
-- Service Workerの現行キャッシュ名は `tenteki-timer-v5`。
+- 2026-12-18 の改良要望（秒/滴の小数第2位表示、残量上限5000mL、残量の電卓、終了時刻の時計盤・プリセット・±ボタン）を実装済み。詳細は [doc/architecture/05_kairyo-2026-12-plan.md](doc/architecture/05_kairyo-2026-12-plan.md) を参照する。実機確認は未了。
+- Service Workerの現行キャッシュ名は `tenteki-timer-v6`。
 - セキュリティレビューを実施済み(CSPメタタグ追加、SW登録のインラインスクリプト外部化)。詳細は [doc/analysis/security-review.md](doc/analysis/security-review.md) を参照する。

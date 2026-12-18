@@ -145,15 +145,21 @@
         assertEqual(result.result.roundedVolumeMl, 130, 'roundedVolumeMl');
       });
 
-      addTest('2504mL -> 2500mL', function () {
-        var result = calculate({ volumeInput: '2504', endTimeValue: '10:00', dropFactor: 20, now: fixedNow(8, 0) });
+      addTest('2505mL -> 2510mL（上限5000mLのため計算できる）', function () {
+        var result = calculate({ volumeInput: '2505', endTimeValue: '10:00', dropFactor: 20, now: fixedNow(8, 0) });
         assertOk(result);
-        assertEqual(result.result.roundedVolumeMl, 2500, 'roundedVolumeMl');
+        assertEqual(result.result.roundedVolumeMl, 2510, 'roundedVolumeMl');
       });
 
-      addTest('2505mL -> 2510mLでエラー', function () {
-        var result = calculate({ volumeInput: '2505', endTimeValue: '10:00', dropFactor: 20, now: fixedNow(8, 0) });
-        assertError(result, 'volume', '残量は2500mL以下で入力してください');
+      addTest('5004mL -> 5000mL', function () {
+        var result = calculate({ volumeInput: '5004', endTimeValue: '10:00', dropFactor: 20, now: fixedNow(8, 0) });
+        assertOk(result);
+        assertEqual(result.result.roundedVolumeMl, 5000, 'roundedVolumeMl');
+      });
+
+      addTest('5005mL -> 5010mLでエラー', function () {
+        var result = calculate({ volumeInput: '5005', endTimeValue: '10:00', dropFactor: 20, now: fixedNow(8, 0) });
+        assertError(result, 'volume', '残量は5000mL以下で入力してください');
       });
 
       addTest('残量空欄のエラー', function () {
@@ -166,9 +172,9 @@
         assertError(result, 'volume', '残量は10mL以上で入力してください');
       });
 
-      addTest('残量2500mL超のエラー', function () {
-        var result = calculate({ volumeInput: '2505', endTimeValue: '10:00', dropFactor: 20, now: fixedNow(8, 0) });
-        assertError(result, 'volume', '残量は2500mL以下で入力してください');
+      addTest('残量5000mL超のエラー', function () {
+        var result = calculate({ volumeInput: '6000', endTimeValue: '10:00', dropFactor: 20, now: fixedNow(8, 0) });
+        assertError(result, 'volume', '残量は5000mL以下で入力してください');
       });
 
       addTest('08:14 -> 08:10', function () {
@@ -225,8 +231,9 @@
       addTest('秒/滴 の丸め', function () {
         var result = calculate({ volumeInput: '500', endTimeValue: '20:00', dropFactor: 20, now: fixedNow(8, 0) });
         assertOk(result);
-        assertEqual(result.result.secondsPerDropText, '約4秒に1滴', 'secondsPerDropText');
-        assertEqual(result.result.mainText, '約4秒に1滴', 'mainText');
+        assertEqual(result.result.secondsPerDropText, '約4.29秒に1滴', 'secondsPerDropText');
+        assertEqual(result.result.mainText, '約4.29秒に1滴', 'mainText');
+        assertEqual(result.result.secondsPerDropValue, 4.29, 'secondsPerDropValue');
       });
 
       addTest('1mL/h未満', function () {
@@ -247,21 +254,206 @@
         var result = calculate({ volumeInput: '500', endTimeValue: '20:00', dropFactor: 15, now: fixedNow(8, 0) });
         assertOk(result);
         assertEqual(result.result.dropsPerMinuteText, '10滴/分', 'dropsPerMinuteText');
-        assertEqual(result.result.secondsPerDropText, '約6秒に1滴', 'secondsPerDropText');
+        assertEqual(result.result.secondsPerDropText, '約6.00秒に1滴', 'secondsPerDropText');
       });
 
       addTest('20滴/mLの計算', function () {
         var result = calculate({ volumeInput: '500', endTimeValue: '20:00', dropFactor: 20, now: fixedNow(8, 0) });
         assertOk(result);
         assertEqual(result.result.dropsPerMinuteText, '14滴/分', 'dropsPerMinuteText');
-        assertEqual(result.result.secondsPerDropText, '約4秒に1滴', 'secondsPerDropText');
+        assertEqual(result.result.secondsPerDropText, '約4.29秒に1滴', 'secondsPerDropText');
       });
 
       addTest('60滴/mLの計算', function () {
         var result = calculate({ volumeInput: '500', endTimeValue: '20:00', dropFactor: 60, now: fixedNow(8, 0) });
         assertOk(result);
         assertEqual(result.result.dropsPerMinuteText, '42滴/分', 'dropsPerMinuteText');
-        assertEqual(result.result.secondsPerDropText, '約1秒に1滴', 'secondsPerDropText');
+        assertEqual(result.result.secondsPerDropText, '約1.43秒に1滴', 'secondsPerDropText');
+      });
+
+      addTest('秒/滴 小数2桁: 60÷7 = 8.57', function () {
+        var result = calculate({ volumeInput: '70', endTimeValue: '11:20', dropFactor: 20, now: fixedNow(8, 0) });
+        assertOk(result);
+        assertEqual(result.result.dropsPerMinuteText, '7滴/分', 'dropsPerMinuteText');
+        assertEqual(result.result.secondsPerDropText, '約8.57秒に1滴', 'secondsPerDropText');
+      });
+
+      addTest('秒/滴 小数2桁: 60÷8 = 7.50（末尾0も表示）', function () {
+        var result = calculate({ volumeInput: '80', endTimeValue: '11:20', dropFactor: 20, now: fixedNow(8, 0) });
+        assertOk(result);
+        assertEqual(result.result.dropsPerMinuteText, '8滴/分', 'dropsPerMinuteText');
+        assertEqual(result.result.secondsPerDropText, '約7.50秒に1滴', 'secondsPerDropText');
+      });
+
+      addTest('秒/滴 小数2桁: 60÷32 = 1.875 -> 1.88（四捨五入）', function () {
+        var result = calculate({ volumeInput: '320', endTimeValue: '11:20', dropFactor: 20, now: fixedNow(8, 0) });
+        assertOk(result);
+        assertEqual(result.result.dropsPerMinuteText, '32滴/分', 'dropsPerMinuteText');
+        assertEqual(result.result.secondsPerDropText, '約1.88秒に1滴', 'secondsPerDropText');
+      });
+
+      addTest('秒/滴 小数2桁: 60÷96 = 0.625 -> 0.63（四捨五入）', function () {
+        var result = calculate({ volumeInput: '960', endTimeValue: '11:20', dropFactor: 20, now: fixedNow(8, 0) });
+        assertOk(result);
+        assertEqual(result.result.dropsPerMinuteText, '96滴/分', 'dropsPerMinuteText');
+        assertEqual(result.result.secondsPerDropText, '約0.63秒に1滴', 'secondsPerDropText');
+      });
+
+      addTest('秒/滴 小数2桁: 残量10〜5000mL×係数3種を整数演算の期待値と照合', function () {
+        // 残り10分なので、滴/分 = 残量 ÷ 10 × 係数（整数）。期待値 = floor((12000 + d) / (2d)) / 100
+        [15, 20, 60].forEach(function (factor) {
+          for (var volume = 10; volume <= 5000; volume += 10) {
+            var dpm = volume / 10 * factor;
+            var hundredths = Math.floor((12000 + dpm) / (2 * dpm));
+            var expected = hundredths === 0
+              ? '0.01秒未満に1滴'
+              : '約' + Math.floor(hundredths / 100) + '.' + String(hundredths % 100).padStart(2, '0') + '秒に1滴';
+            var result = calculate({ volumeInput: String(volume), endTimeValue: '08:10', dropFactor: factor, now: fixedNow(8, 0) });
+            assertOk(result);
+            assertEqual(result.result.dropsPerMinuteText, dpm + '滴/分', 'dropsPerMinuteText ' + volume + 'mL ' + factor);
+            assertEqual(result.result.secondsPerDropText, expected, 'secondsPerDropText ' + volume + 'mL ' + factor);
+          }
+        });
+      });
+
+      addTest('秒/滴 0.01秒未満の表示', function () {
+        var result = calculate({ volumeInput: '5000', endTimeValue: '08:10', dropFactor: 60, now: fixedNow(8, 0) });
+        assertOk(result);
+        assertEqual(result.result.dropsPerMinuteText, '30000滴/分', 'dropsPerMinuteText');
+        assertEqual(result.result.secondsPerDropText, '0.01秒未満に1滴', 'secondsPerDropText');
+      });
+
+      addTest('validateVolume: 電卓結果の範囲チェック', function () {
+        var calc = window.TentekiCalc;
+        assertEqual(calc.validateVolume(5000).roundedVolumeMl, 5000, '5000');
+        assertEqual(calc.validateVolume(5005).error, '残量は5000mL以下で入力してください', '5005');
+        assertEqual(calc.validateVolume(-20).error, '残量は10mL以上で入力してください', '-20');
+        assertEqual(calc.validateVolume(4).error, '残量は10mL以上で入力してください', '4');
+        assertEqual(calc.validateVolume(333.3).roundedVolumeMl, 330, '333.3');
+      });
+
+      function evalOk(text, expected) {
+        var r = window.TentekiCalc.evaluateExpression(text);
+        if (!r.ok) {
+          throw new Error(text + ': expected ' + expected + ', got error ' + r.error);
+        }
+        assertEqual(r.value, expected, text);
+      }
+
+      function evalError(text, expectedError) {
+        var r = window.TentekiCalc.evaluateExpression(text);
+        if (r.ok) {
+          throw new Error(text + ': expected error, got ' + r.value);
+        }
+        assertEqual(r.error, expectedError, text);
+      }
+
+      addTest('電卓: 四則演算と複数項', function () {
+        evalOk('500+300', 800);
+        evalOk('1000-250', 750);
+        evalOk('250×2', 500);
+        evalOk('1000÷4', 250);
+        evalOk('500+300+200-50', 950);
+        evalOk('500−120', 380);
+        evalOk('100*3/2', 150);
+      });
+
+      addTest('電卓: 掛け算・割り算を先に計算する', function () {
+        evalOk('500+250×2', 1000);
+        evalOk('1000-600÷3', 800);
+        evalOk('2+3×4-10÷5', 12);
+      });
+
+      addTest('電卓: 小数と浮動小数誤差', function () {
+        evalOk('0.1+0.2', 0.3);
+        evalOk('.5+1.', 1.5);
+        evalOk('333.3×3', 999.9);
+        evalOk('100-150', -50);
+      });
+
+      addTest('電卓: エラー（ゼロ除算・不完全な式など）', function () {
+        evalError('500÷0', '0で割ることはできません');
+        evalError('500÷0.0', '0で割ることはできません');
+        evalError('500+', '式が完成していません');
+        evalError('500++3', '演算子が続いています');
+        evalError('+500', '式の最初は数字にしてください');
+        evalError('', '式を入力してください');
+        evalError('5a', '使えない文字が含まれています');
+        evalError('1.2.3', '式が正しくありません');
+        evalError('1234567890+1234567890+1234567890+1234567890', '式が長すぎます');
+      });
+
+      addTest('時刻: normalizeTimeToStep', function () {
+        var calc = window.TentekiCalc;
+        assertEqual(calc.normalizeTimeToStep('22:35'), '22:40', '22:35');
+        assertEqual(calc.normalizeTimeToStep('08:14'), '08:10', '08:14');
+        assertEqual(calc.normalizeTimeToStep('23:55'), '00:00', '23:55');
+        assertEqual(calc.normalizeTimeToStep(''), '', 'empty');
+        assertEqual(calc.normalizeTimeToStep('9:00'), '', 'invalid');
+      });
+
+      addTest('時刻: ±30分・±10分ボタン', function () {
+        var calc = window.TentekiCalc;
+        var now = fixedNow(8, 0);
+        assertEqual(calc.adjustEndTime('22:40', 30, now), '23:10', '+30');
+        assertEqual(calc.adjustEndTime('22:40', -30, now), '22:10', '-30');
+        assertEqual(calc.adjustEndTime('22:40', 10, now), '22:50', '+10');
+        assertEqual(calc.adjustEndTime('22:40', -10, now), '22:30', '-10');
+        assertEqual(calc.adjustEndTime('23:50', 30, now), '00:20', '0時をまたぐ+30');
+        assertEqual(calc.adjustEndTime('00:10', -30, now), '23:40', '0時をまたぐ-30');
+        assertEqual(calc.adjustEndTime('22:35', 10, now), '22:50', '10分単位でない値は丸めてから加算');
+      });
+
+      addTest('時刻: 空欄からの±ボタンは現在時刻の次の10分を起点にする', function () {
+        var calc = window.TentekiCalc;
+        assertEqual(calc.getNextStepTime(fixedNow(8, 0)), '08:10', '08:00:45 -> 08:10');
+        assertEqual(calc.getNextStepTime(fixedNow(8, 3)), '08:10', '08:03 -> 08:10');
+        assertEqual(calc.getNextStepTime(fixedNow(23, 55)), '00:00', '23:55 -> 00:00');
+        assertEqual(calc.adjustEndTime('', 30, fixedNow(8, 3)), '08:40', '空欄 +30');
+        assertEqual(calc.adjustEndTime('', 10, fixedNow(8, 3)), '08:20', '空欄 +10');
+      });
+
+      addTest('時刻: 今日・翌日の表示は計算と同じ判定', function () {
+        var calc = window.TentekiCalc;
+        var today = calc.describeEndTime('20:00', fixedNow(8, 0));
+        assertEqual(today.dayLabel, '今日', '20:00 at 08:00');
+        assertEqual(today.remainingMinutes, 720, 'remaining today');
+        var nextDay = calc.describeEndTime('21:00', fixedNow(22, 0));
+        assertEqual(nextDay.dayLabel, '翌日', '21:00 at 22:00');
+        assertEqual(nextDay.remainingMinutes, 1380, 'remaining next day');
+        var same = calc.describeEndTime('08:00', fixedNow(8, 0));
+        assertEqual(same.dayLabel, '翌日', '同時刻は翌日');
+        var rounded = calc.describeEndTime('23:55', fixedNow(23, 40));
+        assertEqual(rounded.roundedEndTimeText, '00:00', '23:55 -> 00:00');
+        assertEqual(rounded.dayLabel, '翌日', '00:00 は翌日');
+        assertEqual(calc.describeEndTime('', fixedNow(8, 0)).ok, false, 'empty');
+      });
+
+      addTest('プリセット: 初期値と保存値の検証', function () {
+        var calc = window.TentekiCalc;
+        assertEqual(JSON.stringify(calc.getDefaultPresets()), '["09:00","21:00",""]', 'defaults');
+        assertEqual(JSON.stringify(calc.normalizePresets(null)), '["09:00","21:00",""]', 'null');
+        assertEqual(JSON.stringify(calc.normalizePresets('x')), '["09:00","21:00",""]', 'string');
+        assertEqual(JSON.stringify(calc.normalizePresets(['06:00', '', '17:00'])), '["06:00","","17:00"]', 'valid');
+        assertEqual(JSON.stringify(calc.normalizePresets(['06:04', 'bad', 5])), '["06:00","21:00",""]', '要素ごとに初期値へ');
+        assertEqual(JSON.stringify(calc.normalizePresets(['13:00'])), '["13:00","21:00",""]', '短い配列');
+      });
+
+      addTest('時計盤: 時（24時間）と分（10分刻み）の配置', function () {
+        var calc = window.TentekiCalc;
+        var hours = calc.getDialHourLayout();
+        assertEqual(hours.length, 24, 'hours.length');
+        assertEqual(hours[0].label, '00', '0時の表示');
+        assertEqual(hours[0].ring, 'inner', '0時は内周');
+        assertEqual(hours[0].angleDeg, 0, '0時は上');
+        assertEqual(hours[12].ring, 'outer', '12時は外周');
+        assertEqual(hours[12].angleDeg, 0, '12時は上');
+        assertEqual(hours[3].angleDeg, 90, '3時は右');
+        assertEqual(hours[15].ring, 'inner', '15時は内周');
+        assertEqual(hours[15].angleDeg, 90, '15時は右');
+        var minutes = calc.getDialMinuteLayout();
+        assertEqual(minutes.map(function (m) { return m.label; }).join(','), '00,10,20,30,40,50', 'minutes');
+        assertEqual(minutes[3].angleDeg, 180, '30分は下');
       });
 
       addTest('getSecondClockState: 0秒 -> 0度', function () {

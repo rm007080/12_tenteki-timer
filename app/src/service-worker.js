@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'tenteki-timer-v5';
+const CACHE_NAME = 'tenteki-timer-v6';
 const ASSETS = [
   './',
   './index.html',
@@ -14,7 +14,10 @@ const ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+    // HTTPキャッシュに残った古いファイルと新しいファイルが混ざらないよう、ネットワークから取り直す。
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(
+      ASSETS.map((url) => new Request(url, { cache: 'reload' }))
+    ))
   );
 });
 

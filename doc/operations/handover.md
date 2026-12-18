@@ -8,7 +8,8 @@
 - 計算ロジック確認用の静的テストは `app/tests/calculation-test.html` にある。
 - Service Worker、manifest、仮アイコンを含む静的PWA構成は実装済み。
 - 秒針ガイド機能と秒針ガイド簡素化は実装済み。
-- 現行Service Workerのキャッシュ名は `tenteki-timer-v5`。
+- 2026-12-18 の改良要望（秒/滴の小数第2位表示、残量上限5000mL、残量の電卓、終了時刻の時計盤・プリセット・±ボタン・プリセット設定）をブランチ `feature/kairyo-2026-12` に実装済み。計画と結果は `doc/architecture/05_kairyo-2026-12-plan.md`。実機確認とv5→v6更新確認は未了。
+- 現行Service Workerのキャッシュ名は `tenteki-timer-v6`。
 - セキュリティレビューを実施済み(`doc/analysis/security-review.md`)。CSPメタタグ追加、SW登録の `app.js` 移設、仕様必須の秒時計注記追加、タブ復帰時の秒針再同期を実装済み。
 - Service Workerの旧キャッシュ削除対象は、`tenteki-timer-` で始まるCacheだけに限定済み。
 - GitHub Pages URLで主端末スモーク確認済み。
@@ -16,7 +17,7 @@
 - 秒針ガイドを常時表示の現在秒時計へ置き換える改善は実装済み。
 - `04_byoshin-only-plan.md` は `codex-plan-review` 済み。シニアエンジニア観点と UI/UX 観点のサブレビューを実施し、最終的に P0/P1/P2 0件を確認済み。
 - 現在秒時計化後のロジックテスト、構文確認、ブラウザ確認、v3からv4へのPWA更新確認、オフライン表示・計算確認は完了済み。
-- 現時点の次テーマは未設定。
+- 現時点の次テーマは、2026-12 改良の実機確認。
 
 ## 最初に読むもの
 
@@ -26,7 +27,7 @@
 4. `doc/architecture/overview.md`
 5. `doc/architecture/tech-stack.md`
 6. `doc/architecture/01_implementation-plan.md`
-7. `doc/architecture/04_byoshin-only-plan.md`
+7. `doc/architecture/05_kairyo-2026-12-plan.md`
 8. `todo/now.md`
 
 ## 正本
@@ -86,11 +87,13 @@
 
 ## 未完了・未検証
 
-- 現時点で把握している未完了タスクはない。
-- 次の改善テーマは未設定。
+- 2026-12 改良の iPhone / Android 実機確認（320px / 360px幅、ライト / ダーク、電卓・時計盤・プリセットの押しやすさ）。
+- v5導入済み状態からv6への更新確認と、更新後のオフライン表示・計算確認。
 
 ## 確認済み
 
+- `app/tests/calculation-test.html`: 2026-12 改良後、Node + jsdom 実行で `43 / 43 件成功`（実ブラウザでの実行は未了）。
+- 2026-12 改良：旧 `calc.js` との差分検証（約1,064万通り）で、意図した変更以外の差分0件。jsdomでの画面操作確認117項目成功。
 - `app/tests/calculation-test.html`: 秒針時計化後のブラウザ実行で `25 / 25 件成功`。
 - `node --check app/src/app.js`: 秒針時計化後に成功。
 - `node --check app/src/calc.js`: 秒針時計化後に成功。
@@ -170,7 +173,7 @@ if ($serverPid) { Stop-Process -Id $serverPid }
 - React、ビルドツール、外部API、DB、ユーザーデータ保存APIは追加しない。
 - Cache APIはService Workerがアプリ本体ファイルをオフライン利用する目的に限って使う。
 - ユーザー入力値、計算結果、利用履歴を永続保存しない。
-- `localStorage`、`sessionStorage`、`IndexedDB`、Cookieは使わない。
+- `localStorage`、`sessionStorage`、`IndexedDB`、Cookieは使わない。唯一の例外は終了時刻プリセット3つの時刻で、`localStorage` のキー `tenteki-timer.endTimePresets.v1` に保存する（2026-12-18 ユーザー決定）。
 - 医療判断を代替する表現をUIやドキュメントに入れない。
 - UIには「自然滴下の計算補助です。指示・施設ルールに従って確認してください。」を表示する。
 - 実装本体は `app/src/` 配下に置く。
