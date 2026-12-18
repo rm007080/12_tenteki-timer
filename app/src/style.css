@@ -513,6 +513,43 @@ button:disabled {
   font-variant-numeric: tabular-nums;
 }
 
+/* 終了予定時刻の入力欄：下の「時計で選ぶ」と同じ大きさにし、時刻を中央に、文字はボタンとそろえる。 */
+.time-row input[type="time"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  inline-size: 100%;
+  line-height: 1.2;
+  min-block-size: 44px;
+  min-inline-size: 0;
+  padding: 8px 10px;
+  position: relative;
+  text-align: center;
+}
+
+/* iPhone（Safari）：時刻の文字を中央に置く。 */
+.time-row input[type="time"]::-webkit-date-and-time-value {
+  margin: 0;
+  text-align: center;
+}
+
+/* Android（Chrome）：時計アイコンを右端に重ね、時刻が枠の中央に来るようにする。 */
+.time-row input[type="time"]::-webkit-datetime-edit {
+  display: inline-block;
+  padding: 0;
+}
+
+.time-row input[type="time"]::-webkit-calendar-picker-indicator {
+  margin: 0;
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
 .dial-readout {
   align-items: center;
   display: flex;

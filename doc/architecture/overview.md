@@ -524,7 +524,7 @@ MVPでは、単純なCache First方式を採用する。
 例：
 
 ```text
-CACHE_NAME = 'tenteki-timer-v6'
+CACHE_NAME = 'tenteki-timer-v7'
 ```
 
 ファイルを更新した場合は、キャッシュ名を変更して旧キャッシュを削除する。インストール時は `new Request(url, { cache: 'reload' })` で取り直し、HTTPキャッシュに残った古いファイルが混ざらないようにする。

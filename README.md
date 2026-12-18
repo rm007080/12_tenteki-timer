@@ -57,5 +57,5 @@
 - GitHub Pages URLと iPhone / Android 両方のホーム画面追加、ホーム画面起動、オフライン再起動、オフライン計算を確認済み。
 - 秒針ガイドを常時表示の現在秒時計へ置き換える改善は実装済み。詳細は [doc/architecture/04_byoshin-only-plan.md](doc/architecture/04_byoshin-only-plan.md) と [doc/architecture/01_implementation-plan.md](doc/architecture/01_implementation-plan.md) のフェーズ9を参照する。
 - 2026-12-18 の改良要望（秒/滴の小数第2位表示、残量上限5000mL、残量の電卓、終了時刻の時計盤・プリセット・±ボタン）を実装済み。詳細は [doc/architecture/05_kairyo-2026-12-plan.md](doc/architecture/05_kairyo-2026-12-plan.md) を参照する。実機確認は未了。
-- Service Workerの現行キャッシュ名は `tenteki-timer-v6`。
+- Service Workerの現行キャッシュ名は `tenteki-timer-v7`（2026-12-19 終了予定時刻の入力欄の見た目を修正）。
 - セキュリティレビューを実施済み(CSPメタタグ追加、SW登録のインラインスクリプト外部化)。詳細は [doc/analysis/security-review.md](doc/analysis/security-review.md) を参照する。
