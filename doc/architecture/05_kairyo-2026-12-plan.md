@@ -110,9 +110,9 @@
 
 - [x] `app/src/` のキャッシュ対象ファイル（`index.html`、`style.css`、`calc.js`、`app.js`）を変更する。
 - [x] PWA更新は **必要**。理由：キャッシュ対象ファイルを変更するため。
-- [ ] `app/src/service-worker.js` の `CACHE_NAME` を `tenteki-timer-v6` に上げる。
-- [ ] 静的ファイルの追加・削除・リネームはしない（`ASSETS` 変更不要）。
-- [ ] 旧キャッシュ削除条件が `tenteki-timer-` prefix に限定されていることを確認する。
+- [x] `app/src/service-worker.js` の `CACHE_NAME` を `tenteki-timer-v6` に上げる。
+- [x] 静的ファイルの追加・削除・リネームはしない（`ASSETS` 変更不要）。
+- [x] 旧キャッシュ削除条件が `tenteki-timer-` prefix に限定されていることを確認する。
 - [ ] v5導入済み状態から v6 へ更新できることを確認する（タブ/PWA再起動。`skipWaiting()` / `clients.claim()` は使わない）。※この作業環境では実ブラウザが使えないため、マージ後に実機で確認する。
 - [ ] 更新後、オフラインで表示・計算できることを確認する（同上）。
 
@@ -128,12 +128,12 @@
 
 ## Documentation Plan
 
-- [ ] `specs/requirements.md` 更新（上記）。
-- [ ] `doc/architecture/overview.md` 更新。
-- [ ] `doc/architecture/tech-stack.md` 更新。
-- [ ] `doc/architecture/01_implementation-plan.md` 更新（本計画へのフェーズ追加）。
-- [ ] `todo/now.md` 更新。
-- [ ] `doc/operations/handover.md` と `doc/operations/Next-Agent-Prompt.md` 更新。
+- [x] `specs/requirements.md` 更新（上記）。
+- [x] `doc/architecture/overview.md` 更新。
+- [x] `doc/architecture/tech-stack.md` 更新。
+- [x] `doc/architecture/01_implementation-plan.md` 更新（フェーズ10を追加）。
+- [x] `todo/now.md` 更新。
+- [x] `doc/operations/handover.md` と `doc/operations/Next-Agent-Prompt.md` 更新。
 
 ## Assumptions
 
@@ -176,3 +176,18 @@
 16. プリセット設定の時刻欄で Enter を押しても計算フォームを送信しない（keydown で止める）。
 17. メイン結果の文字が320px幅で収まるよう、狭い画面では文字を少し小さくし、折り返しを許す。新しいパネルは既存のCSS変数でライト/ダーク両方に対応させる。
 18. jsdom は作業環境の `/home/claude/tools` にだけ入れ、リポジトリにはコミットしない。
+
+## 実装結果（2026-12-18）
+
+- ブランチ `feature/kairyo-2026-12` に実装した。ステップ1（ロジック）、ステップ2〜5（画面。1つのコミットにまとめた）、ステップ6（Service Worker・文書）の順にコミットした。
+- ロジックテスト：`app/tests/calculation-test.html` 43 / 43 件成功（Node + jsdom で実行）。
+- 差分検証：旧 `calc.js` と新 `calc.js` を約1,064万通り（7つの現在時刻 × 1440通りの終了時刻 × 残量 × 滴下係数）で比較し、mL/h・滴/分・残り時間・丸め後の残量と時刻・条件表示・エラーが一致した（違いは意図した2点だけ：2505〜5000mLが計算できるようになったこと、秒/滴が小数第2位になったこと）。2510〜5000mLの3,750通りは基準式と一致した。秒/滴の整数計算は滴/分1〜300,000で基準式と一致した。
+- 画面操作：jsdomで `index.html` + `calc.js` + `app.js` を動かし117項目を確認した（電卓、プリセット、設定の保存・初期化・壊れた保存値・保存できない端末、±ボタン、時計盤、計算の止め方、既存の計算フロー、古い `calc.js` と混ざった場合）。
+- 実ブラウザ・実機での見た目、オフライン、v5→v6更新はこの作業環境では確認できないため、マージ後に実機で確認する。
+
+### 計画からの変更・既知の制約
+
+- 時計盤のボタンは盤面の幅に対する割合（外周15%、内周13%）で大きさを決めた。盤面は最大320px。幅320pxの端末では盤面が約250pxになり、外周のボタンは約38px、内周は約33pxと、レビューで挙げた40pxを下回る。24時間を2重の円に並べる配置ではこれ以上大きくできないため、実機で押しやすさを確認する。
+- 「終了予定: 今日／翌日」の表示は、1分ごとではなく15秒ごとに更新する（分の切り替わりから表示が遅れないようにするため）。
+- 「初期値に戻す」は入力欄を初期値に戻すだけで、「保存」を押すまで確定しない。
+- 電卓で演算子を続けて押した場合は、最後の演算子を置き換える。
