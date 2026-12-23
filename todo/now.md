@@ -10,6 +10,8 @@ MVP v1.0 は完了済み。
 
 ## 作業中
 
+- [ ] 選んだプリセットの強調表示（v8、`feature/preset-selected-highlight`、計画は `doc/architecture/06_preset-selected-highlight-plan.md`）を実機で確認する
+
 - [ ] 終了予定時刻の入力欄の見た目修正（Androidで中央、iPhoneで幅、文字の大きさ。v7）を実機で確認する
 - [ ] 2026-12 改良を iPhone / Android 実機で確認する（320px / 360px幅、ライト / ダーク、電卓・時計盤・プリセットの押しやすさ）
 - [ ] v5導入済み状態からv6へ更新できること、更新後にオフラインで表示・計算できることを確認する
@@ -17,6 +19,8 @@ MVP v1.0 は完了済み。
 - [ ] iPhone / Android 実機でのオフライン再起動確認を行う(GitHub Pages反映後)
 
 ## 完了
+
+- [x] 選んだプリセットを滴下係数と同じ強調（枠のハイライトと✓）で表示し、Service Workerを `tenteki-timer-v8` に上げる（jsdomで13項目確認）
 
 - [x] 2026-12 改良：秒/滴の小数第2位表示、残量上限5000mL、残量の電卓、終了時刻の時計盤・プリセット・±ボタン・プリセット設定を実装する
 - [x] 2026-12 改良：プリセットだけ `localStorage` に保存する例外を `AGENTS.md` と `specs/requirements.md` に追加する
