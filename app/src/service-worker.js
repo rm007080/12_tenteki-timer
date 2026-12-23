@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'tenteki-timer-v7';
+const CACHE_NAME = 'tenteki-timer-v8';
 const ASSETS = [
   './',
   './index.html',

@@ -320,10 +320,10 @@ const ASSETS = [
 ### 8.3 キャッシュ名
 
 ```javascript
-const CACHE_NAME = 'tenteki-timer-v7';
+const CACHE_NAME = 'tenteki-timer-v8';
 ```
 
-アプリ更新時は、キャッシュ名を `tenteki-timer-v8` のように変更する。インストール時は `cache: 'reload'` でファイルを取り直す。
+アプリ更新時は、キャッシュ名を `tenteki-timer-v9` のように変更する。インストール時は `cache: 'reload'` でファイルを取り直す。
 
 ---
 

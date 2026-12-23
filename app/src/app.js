@@ -288,6 +288,8 @@
   // ---- 終了時刻の補助表示（今日／翌日）と ± ボタン ----
 
   function refreshEndTimeHelpers() {
+    syncPresetSelection();
+
     if (typeof window.TentekiCalc.describeEndTime !== 'function') {
       return;
     }
@@ -542,6 +544,19 @@
         button.disabled = false;
         button.setAttribute('aria-label', '終了予定時刻を' + value + 'にする');
       }
+    });
+
+    syncPresetSelection();
+  }
+
+  // 入力欄の時刻とプリセットの時刻が同じ間だけ、そのボタンを選択中として強調する。
+  // ±ボタン・時計盤・手入力で別の時刻にすると消え、同じ時刻に戻すとまた付く（2026-12-23 ユーザー決定）。
+  function syncPresetSelection() {
+    presetButtons.forEach(function (button, index) {
+      var value = endTimePresets[index] || '';
+      var isSelected = value !== '' && endTimeInput.value === value;
+      button.classList.toggle('is-selected', isSelected);
+      button.setAttribute('aria-pressed', String(isSelected));
     });
   }
 
